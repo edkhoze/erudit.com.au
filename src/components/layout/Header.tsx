@@ -33,6 +33,9 @@ export function Header() {
                     <Link href="/#contact" className="transition-colors hover:text-primary">
                         Contact
                     </Link>
+                    <Link href="/play" className="transition-colors hover:text-primary">
+                        Play
+                    </Link>
                 </nav>
 
                 <div className="flex items-center gap-4">

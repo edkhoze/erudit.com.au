@@ -1,5 +1,15 @@
 # Open questions for the redesign
 
+## Answers so far (2026-12-04)
+
+- **Q1:** present Erudit as a **company** ("we"). It's mostly Ed, with others hired per project.
+- **Q2:** target services and ideal client are **not decided yet**. Come back to it.
+- **Q4/Q8:** offer **all three**: email, book a call, contact form. Default address
+  **hello@erudit.com.au**. An email-sending service is needed.
+- **Q10/Q11:** the ETF tool has been removed.
+- **Q18:** work on **feature branches** with Vercel previews and PRs. Never push straight to `main`.
+- Design direction: a game-like site (see `../design/01-game-concept.md`).
+
 Answer inline (or just tell me in chat). **Bold** = blocks work; the rest can default.
 
 ## A. Business & positioning
