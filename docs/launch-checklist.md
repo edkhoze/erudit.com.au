@@ -18,6 +18,7 @@ Merging `redesign/concept` into `main` deploys the new site to https://erudit.co
 - [x] Old ETF tool environment variables: none left in the Vercel project.
 - [x] Sitemap, robots.txt, canonical URLs, per-page titles and descriptions.
 - [x] Contact: eljefe@erudit.com.au and the FormWit form.
+- [x] New logo (the street) and site icons; LinkedIn logo and cover exported to `brand/` (not served by the site).
 
 ## For Ed (accounts and settings)
 
@@ -28,11 +29,13 @@ Merging `redesign/concept` into `main` deploys the new site to https://erudit.co
 - [ ] **FormWit:** notifications go to eljefe@erudit.com.au; check the free plan's monthly limit.
 - [ ] **Manual end-to-end test** on the preview, including one real message from the website and
       one from the game.
-- [ ] **GitHub branch protection** on `main`: require the CI check to pass before merging.
-- [ ] **Merge** through a pull request from `redesign/concept` to `main`.
+- [x] **GitHub branch protection** on `main`: require the CI check to pass before merging.
+- [ ] **Merge** pull request #3 (`redesign/concept` → `main`).
 
 ## After going live
 
+- [ ] LinkedIn company page: logo `brand/erudit-logo-300.png`, cover
+      `brand/linkedin-cover@2x.png` (see `docs/design/03-brand.md`).
 - [ ] Check https://erudit.com.au, https://www.erudit.com.au (should redirect) and a few pages.
 - [ ] Share a link (LinkedIn, Slack) to see the preview image.
 - [ ] Google Search Console: add erudit.com.au and submit `https://erudit.com.au/sitemap.xml`.
