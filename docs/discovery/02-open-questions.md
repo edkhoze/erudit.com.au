@@ -15,8 +15,8 @@
 - **Q2 answered:** services are websites (SMEs and corporates), Cloud & DXP (Azure, AWS,
   Sitecore, Optimizely), architecture reviews, and performance & security assessments, plus
   AI-enabled delivery. Full copy: `../content/01-site-copy.md`.
-- **Q4/Q8 changed:** email now, a simple contact form later (website + pop-up in the game).
-  Call booking dropped for now. Zoho alias and form: later.
+- **Q4/Q8 changed:** email **eljefe@erudit.com.au** (Zoho mailbox, replaces hello@) plus a contact
+  form through FormWit, on the website and in the game. Call booking dropped for now.
 - **Q6:** one post so far; more will be added over time. The blog intro avoids promising a schedule.
 - Regular website redesign: three options on a design canvas, see `../design/02-website-options.md`.
 

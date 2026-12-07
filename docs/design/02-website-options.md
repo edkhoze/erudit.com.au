@@ -61,8 +61,8 @@ Each option has an accent colour tweak on the canvas (Tweaks panel).
 
 Differences from the canvas mock-up:
 
-- The contact form is not shown: a form that can't send yet would be a dead end. Email plus a
-  "form coming soon" note instead.
+- Contact: the email button plus the contact form (FormWit), shared with the game. See
+  "Contact form" below.
 - Section label colours use darker shades of the game colours (`ink` in `site.ts`) so they pass
   WCAG contrast on the cream backgrounds (unit-tested).
 - "Blog" in the header goes to `/blog`; the other links go to sections of the home page.
@@ -96,3 +96,22 @@ Each section has its own page, so search engines, links and the game can point a
   `https://erudit.com.au`. `/sitemap.xml` and `/robots.txt` are generated.
 - Separate pages per service (`/services/<slug>`) are left for later: with one sentence each they
   would be thin pages. They make sense once there are case studies or more detail.
+
+## Contact form (2026-12-07)
+
+| Part | Where |
+|---|---|
+| The form (name, email, message, hidden spam trap) | `src/components/ContactForm.tsx`, one component with a light theme for the website and a dark one for the game |
+| Sending | `src/lib/contact.ts`: posts JSON to FormWit's endpoint |
+| Words | `CONTACT.form` in `src/content/site.ts` |
+| Where it appears | `/contact`, the home page's Contact section, the game's Phone Box panel |
+
+- **FormWit** receives the messages and emails them on. Notifications, the destination inbox and
+  spam settings are in the FormWit dashboard ("Erudit.com.au Contact Us form"), not in the code.
+- The endpoint is public by design (it is what a plain HTML form's `action` would point at).
+- Spam: the hidden `botcheck` field is a honeypot; FormWit flags messages that fill it. If spam
+  becomes a problem, FormWit's own spam settings or a CAPTCHA come next.
+- Each message carries `source: "website"` or `"game"`, so you can see where it came from.
+- If sending fails, the message stays in the form and the error offers the email address.
+- Tests never reach FormWit: it is blocked in every end-to-end test and replaced by a stand-in
+  where a test sends a message (`mockFormWit` in `e2e/helpers.ts`).

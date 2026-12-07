@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { placeContent, type PostSummary } from "@/components/game/content";
 import { PLACE_INFO, PLACE_ORDER, SERVICE_INFO, SERVICE_ORDER } from "@/components/game/map";
-import { BLOG, CONTACT, DIFFERENT, SECTIONS, SERVICES, WHO_WE_ARE } from "@/content/site";
+import { BLOG, COMPANY, CONTACT, DIFFERENT, SECTIONS, SERVICES, WHO_WE_ARE } from "@/content/site";
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
@@ -39,7 +39,7 @@ describe("game panels", () => {
       hq: WHO_WE_ARE,
       workshop: DIFFERENT,
       news: [BLOG.intro],
-      phone: [CONTACT.intro, CONTACT.emailLabel, CONTACT.formNote],
+      phone: [CONTACT.intro, CONTACT.emailLabel, CONTACT.form.title, CONTACT.form.privacy],
     };
     for (const [id, lines] of Object.entries(expected)) {
       const body = text(placeContent(id as (typeof PLACE_ORDER)[number], posts).body);
@@ -48,7 +48,7 @@ describe("game panels", () => {
   });
 
   it("offers email on the contact panel", () => {
-    expect(renderToStaticMarkup(<>{placeContent("phone", posts).body}</>)).toContain('href="mailto:hello@erudit.com.au"');
+    expect(renderToStaticMarkup(<>{placeContent("phone", posts).body}</>)).toContain(`href="mailto:${COMPANY.email}"`);
   });
 
   it("link every blog post from the newsstand", () => {

@@ -4,6 +4,7 @@
 // src/content/site.ts, so the website and the game always say the same thing.
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { ContactForm } from "@/components/ContactForm";
 import {
   BLOG,
   COMPANY,
@@ -46,10 +47,12 @@ function ServiceTabs({ initial }: { initial?: ServiceId }) {
             aria-selected={id === active}
             onClick={() => setActive(id)}
             className="flex h-11 items-center justify-center rounded-md border-2 px-2 text-sm font-semibold"
+            // Selected: light tab with dark text (white on the service colours is too faint to read).
             style={{
               borderColor: SERVICES[id].color,
-              background: id === active ? SERVICES[id].color : "transparent",
-              color: id === active ? "#fff" : "#f4efe6",
+              background: id === active ? "#f4efe6" : "transparent",
+              color: id === active ? "#15171c" : "#f4efe6",
+              boxShadow: id === active ? `inset 0 -4px 0 ${SERVICES[id].color}` : undefined,
             }}
           >
             {SERVICES[id].tab}
@@ -57,7 +60,8 @@ function ServiceTabs({ initial }: { initial?: ServiceId }) {
         ))}
       </div>
       <div role="tabpanel" className="flex flex-col gap-2 rounded-md border border-[#3a3f4b] p-4">
-        <span className="font-semibold" style={{ color: info.color }}>
+        <span className="inline-flex items-center gap-2 font-semibold text-[#f4efe6]">
+          <span aria-hidden="true" className="h-3 w-3 rounded-sm" style={{ background: info.color }} />
           {info.name}
         </span>
         <P>{info.text}</P>
@@ -128,13 +132,12 @@ export function placeContent(id: SectionId, posts: PostSummary[], service?: Serv
             <P>{CONTACT.intro}</P>
             <a
               href={`mailto:${COMPANY.email}`}
-              className="flex h-12 items-center justify-center rounded-md bg-[#e8453c] font-semibold text-white"
+              className="flex min-h-12 items-center justify-center rounded-md bg-[#a8261f] px-3 font-semibold break-all text-white"
             >
               {CONTACT.emailLabel}
             </a>
-            <span className="flex min-h-12 items-center justify-center rounded-md border border-dashed border-[#4a4f5e] px-3 text-center text-sm text-[#a7a296]">
-              {CONTACT.formNote}
-            </span>
+            <p className="m-0 pt-2 font-semibold text-[#f4efe6]">{CONTACT.form.title}</p>
+            <ContactForm source="game" theme="dark" />
           </div>
         ),
       };

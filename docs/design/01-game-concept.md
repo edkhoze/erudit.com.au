@@ -10,7 +10,7 @@ superseded: Ed wants a **game-first** site._
   city, buildings that lean away from the centre of the screen, chunky 90s pixel textures, driving
   around town.
 - The visitor plays the **client** and visits the sections: Who we are · What makes us different ·
-  Services · Blog, plus Contact (call booking, form, hello@erudit.com.au).
+  Services · Blog, plus Contact (form and eljefe@erudit.com.au; call booking dropped).
 - Erudit is presented as a company ("we").
 
 ## The two reference sites
@@ -67,7 +67,7 @@ cab) around town. No theft, weapons or police.
 | What makes us different | The Workshop / test track |
 | Services | Four districts: Sitecore, .NET, Azure (harbour side), Digital Marketing |
 | Blog | The newsstand |
-| Contact | The phone box (book a call / form / hello@erudit.com.au) |
+| Contact | The phone box (contact form / eljefe@erudit.com.au) |
 
 ## Plan
 
@@ -148,7 +148,7 @@ M map · Esc close. Touch: stick to walk, round button to enter.
 - Each place should be a **real URL** (`/about`, `/services/sitecore` …) rendered as HTML, with the
   game opening the same content. Needed for SEO and accessibility.
 - Content: real copy for every section (positioning still undecided).
-- Contact: hello@erudit.com.au alias in Zoho, message form (Resend + spam protection), Cal.com booking.
+- ~~Contact: address and message form~~ Done 2026-12-07: eljefe@erudit.com.au and a FormWit form in the Phone Box (see `02-website-options.md`).
 - Life in the streets: people walking, the ferry, the ibis.
 - Sound (off by default), a loading screen, `prefers-reduced-motion` handling.
 - Shadows under buildings, street lights, a night mode.

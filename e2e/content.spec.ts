@@ -25,7 +25,7 @@ const COPY: Record<SectionId, string[]> = {
   workshop: DIFFERENT,
   market: SERVICE_ORDER.map((id) => SERVICES[id].text),
   news: [BLOG.intro],
-  phone: [CONTACT.intro, CONTACT.emailLabel, CONTACT.formNote],
+  phone: [CONTACT.intro, CONTACT.emailLabel, CONTACT.form.title, CONTACT.form.privacy],
 };
 
 const textOf = async (page: Page, selector: string) => squash((await page.locator(selector).innerText()) ?? "");

@@ -41,8 +41,11 @@ Notes from our work: what we're building, testing and learning.
 
 Tell us about your project.
 
-- Email: hello@erudit.com.au
-- Message form: coming later (a simple form on the website, a pop-up in the game).
+- Email: **eljefe@erudit.com.au** (a Zoho mailbox; changed from hello@erudit.com.au on 2026-12-07).
+- A message form: name, email, message. The same form on the website (`/contact` and the home
+  page) and in the game's Phone Box. Its labels, button, thank-you and error messages are in
+  `CONTACT.form` in `src/content/site.ts`. The error message gives the email address as a fallback.
+- Under the form: "We only use your details to reply to you."
 
 ## Decisions behind the wording
 
@@ -55,6 +58,8 @@ Tell us about your project.
   running system) are kept apart on purpose.
 - Dropped from the old site: .NET as a separate service, digital consulting. Call booking is
   dropped for now.
+- Contact address: eljefe@erudit.com.au, in Zoho, rather than a hello@ alias forwarded to another
+  inbox (decided 2026-12-07).
 - Blog title changed from "My Thoughts on…" to "Thoughts on…" to match the "we" voice; its date was
   corrected to 2025-11-27.
 
@@ -68,6 +73,4 @@ Tell us about your project.
 
 ## Still open
 
-- The hello@erudit.com.au alias in Zoho must exist before launch.
-- The contact form and the email-sending service behind it.
-- A short privacy note next to the form.
+- A fuller privacy page, if the site ever collects more than contact messages.

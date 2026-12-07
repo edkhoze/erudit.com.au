@@ -5,7 +5,7 @@
 export const COMPANY = {
   name: "Erudit",
   legalName: "Erudit Pty Ltd",
-  email: "hello@erudit.com.au",
+  email: "eljefe@erudit.com.au",
   tagline: "A boutique Australian IT consultancy with a global mindset",
 } as const;
 
@@ -134,7 +134,17 @@ export const BLOG = {
 export const CONTACT = {
   intro: "Tell us about your project.",
   emailLabel: `Email ${COMPANY.email}`,
-  formNote: "A message form is coming soon. Until then, email us.",
+  form: {
+    title: "Send us a message",
+    name: "Your name",
+    email: "Your email",
+    message: "Your message",
+    send: "Send message",
+    sending: "Sending…",
+    success: "Thanks, your message has been sent. We’ll be in touch.",
+    error: `Something went wrong and your message wasn’t sent. Please try again, or email us at ${COMPANY.email}.`,
+    privacy: "We only use your details to reply to you.",
+  },
 };
 
 // ---------- Moving between the website and the game ----------

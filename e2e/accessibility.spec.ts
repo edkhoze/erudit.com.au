@@ -34,3 +34,27 @@ for (const [name, path] of PAGES) {
     expect(report, `axe violations:\n${report.join("\n")}`).toEqual([]);
   });
 }
+
+for (const id of SECTION_ORDER) {
+  test(`game panel for ${SECTIONS[id].place} has no accessibility violations`, async ({ page }) => {
+    await openPage(page, `/play?visit=${id}`);
+    await page.getByRole("button", { name: "Start walking" }).click();
+    await page.getByRole("dialog").waitFor();
+
+    const { violations } = await new AxeBuilder({ page }).include('[role="dialog"]').withTags(TAGS).analyze();
+
+    const report = violations.flatMap((v) => v.nodes.map((n) => `[${v.impact}] ${v.id}: ${n.target.join(" ")}`));
+    expect(report, `axe violations:\n${report.join("\n")}`).toEqual([]);
+  });
+}
+
+test("every service tab in the game's Market has no accessibility violations", async ({ page }) => {
+  await openPage(page, "/play?visit=market");
+  await page.getByRole("button", { name: "Start walking" }).click();
+  for (const tab of await page.getByRole("tab").all()) {
+    await tab.click();
+    const { violations } = await new AxeBuilder({ page }).include('[role="dialog"]').withTags(TAGS).analyze();
+    const report = violations.flatMap((v) => v.nodes.map((n) => `[${v.impact}] ${v.id}: ${n.target.join(" ")}`));
+    expect(report, `${await tab.textContent()}:\n${report.join("\n")}`).toEqual([]);
+  }
+});

@@ -30,6 +30,9 @@ export default defineConfig({
   // Baselines are OS-specific (font rendering differs), so keep them per platform.
   snapshotPathTemplate: "{testDir}/__screenshots__/{platform}/{projectName}/{arg}{ext}",
   fullyParallel: true,
+  // Over ~6 browsers at once (the default is half the CPU cores) overloads a typical laptop
+  // and causes random timeouts.
+  workers: process.env.CI ? undefined : 6,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ContactForm } from "@/components/ContactForm";
 import {
   BLOG,
   COMPANY,
@@ -226,16 +227,17 @@ export function Contact({ asPage }: SectionProps) {
       <div className="flex flex-wrap gap-12">
         <SplitHead className="flex-[1_1_280px]" id="phone" asPage={asPage}>
           <p className="m-0 text-[17px] leading-relaxed text-body">{CONTACT.intro}</p>
-        </SplitHead>
-        <div className="flex flex-[1_1_420px] flex-col items-start gap-4">
           <a
             href={`mailto:${COMPANY.email}`}
-            className="retro-sm inline-flex h-[52px] items-center px-[22px] font-bold text-white no-underline"
+            className="retro-sm mt-2 inline-flex min-h-[52px] items-center self-start px-[22px] py-2 font-bold break-all text-white no-underline"
             style={{ background: SECTIONS.phone.ink }}
           >
             {CONTACT.emailLabel}
           </a>
-          <p className="m-0 text-sm text-muted">{CONTACT.formNote}</p>
+        </SplitHead>
+        <div className="flex flex-[1_1_420px] flex-col gap-3">
+          <p className="m-0 font-display text-xl font-bold">{CONTACT.form.title}</p>
+          <ContactForm source="website" theme="light" />
         </div>
       </div>
     </Band>

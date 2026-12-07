@@ -369,7 +369,9 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
           <div className="flex max-h-[85vh] w-full max-w-lg flex-col gap-4 overflow-y-auto rounded-lg border border-[#3a3f4b] bg-[#1e2129] p-6 touch-auto">
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
-                <span className="text-[11px]" style={{ ...PIXEL_FONT, color: PLACE_INFO[open!.place].color }}>
+                <span className="inline-flex items-center gap-2 text-[11px] text-[#e6e1d6]" style={PIXEL_FONT}>
+                  {/* The place colour as a marker: as text it is too faint on the dark panel. */}
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-sm" style={{ background: PLACE_INFO[open!.place].color }} />
                   {content.section}
                 </span>
                 <h2 id="place-title" className="text-2xl font-bold">
