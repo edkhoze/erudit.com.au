@@ -11,7 +11,7 @@ export const WORLD_D = ROWS * TILE;
 export type Ground = "water" | "walk" | "plaza" | "road" | "grass" | "cobble" | "gravel" | "board" | "path";
 
 export type PlaceId = "hq" | "workshop" | "market" | "news" | "phone";
-export type ServiceId = "sitecore" | "dotnet" | "azure" | "digital";
+export type ServiceId = "websites" | "cloud" | "architecture" | "security";
 
 /** Suggested visiting order; the guide arrow follows it. */
 export const PLACE_ORDER: PlaceId[] = ["hq", "workshop", "market", "news", "phone"];
@@ -24,13 +24,13 @@ export const PLACE_INFO: Record<PlaceId, { name: string; section: string; color:
   phone: { name: "The Phone Box", section: "Contact", color: "#e8453c" },
 };
 
-export const SERVICE_ORDER: ServiceId[] = ["sitecore", "dotnet", "azure", "digital"];
+export const SERVICE_ORDER: ServiceId[] = ["websites", "cloud", "architecture", "security"];
 
 export const SERVICE_INFO: Record<ServiceId, { name: string; short: string; color: string }> = {
-  sitecore: { name: "Sitecore DXP", short: "SITECORE", color: "#c8402f" },
-  dotnet: { name: "AI-assisted .NET", short: ".NET", color: "#7a52c7" },
-  azure: { name: "Azure Cloud", short: "AZURE", color: "#2a7fd4" },
-  digital: { name: "Digital consulting", short: "DIGITAL", color: "#e5a11f" },
+  websites: { name: "Websites", short: "WEBSITES", color: "#e5a11f" },
+  cloud: { name: "Cloud & DXP", short: "CLOUD & DXP", color: "#2a7fd4" },
+  architecture: { name: "Architecture reviews", short: "ARCHITECTURE", color: "#7a52c7" },
+  security: { name: "Performance & security", short: "SECURITY", color: "#c8402f" },
 };
 
 export type StructureKind =
@@ -149,10 +149,10 @@ export function buildTown(): Town {
     { kind: "crate", x0: 73, z0: 29, x1: 75.4, z1: 31.4, h: 1.8 },
 
     // Services: four market stalls, counters facing the aisle.
-    { kind: "stall", x0: 15, z0: 63, x1: 21, z1: 68.5, h: 1.4, service: "sitecore", front: "e" },
-    { kind: "stall", x0: 39, z0: 63, x1: 45, z1: 68.5, h: 1.4, service: "dotnet", front: "w" },
-    { kind: "stall", x0: 15, z0: 76, x1: 21, z1: 81.5, h: 1.4, service: "azure", front: "e" },
-    { kind: "stall", x0: 39, z0: 76, x1: 45, z1: 81.5, h: 1.4, service: "digital", front: "w" },
+    { kind: "stall", x0: 15, z0: 63, x1: 21, z1: 68.5, h: 1.4, service: "websites", front: "e" },
+    { kind: "stall", x0: 39, z0: 63, x1: 45, z1: 68.5, h: 1.4, service: "cloud", front: "w" },
+    { kind: "stall", x0: 15, z0: 76, x1: 21, z1: 81.5, h: 1.4, service: "architecture", front: "e" },
+    { kind: "stall", x0: 39, z0: 76, x1: 45, z1: 81.5, h: 1.4, service: "security", front: "w" },
 
     // Blog: a newsstand in the park.
     { kind: "kiosk", x0: 78, z0: 63, x1: 86, z1: 68.5, h: 3.6, label: "NEWS", front: "s" },
@@ -176,10 +176,10 @@ export function buildTown(): Town {
     { place: "hq", x: 30, z: 26.5 },
     { place: "workshop", x: 88, z: 28.5 },
     { place: "market", x: 30, z: 72.5 },
-    { place: "market", service: "sitecore", x: 24.4, z: 65.8 },
-    { place: "market", service: "dotnet", x: 35.6, z: 65.8 },
-    { place: "market", service: "azure", x: 24.4, z: 78.8 },
-    { place: "market", service: "digital", x: 35.6, z: 78.8 },
+    { place: "market", service: "websites", x: 24.4, z: 65.8 },
+    { place: "market", service: "cloud", x: 35.6, z: 65.8 },
+    { place: "market", service: "architecture", x: 24.4, z: 78.8 },
+    { place: "market", service: "security", x: 35.6, z: 78.8 },
     { place: "news", x: 82, z: 72 },
     { place: "phone", x: 52.2, z: 54 },
   ];

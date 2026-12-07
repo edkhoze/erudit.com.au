@@ -20,17 +20,24 @@ interface PlaceContent {
 const P = ({ children }: { children: ReactNode }) => <p className="leading-relaxed text-[#d8d3c8]">{children}</p>;
 
 const SERVICES: Record<ServiceId, string> = {
-  sitecore:
-    "Enterprise-grade content management and digital experience platform implementation, upgrades and optimisation.",
-  dotnet: "Robust, scalable and secure software solutions built on .NET, using the latest AI tools.",
-  azure: "Cloud-native architecture, migration, solution development and optimisation on Microsoft Azure.",
-  digital: "Helping you make sense of a rapidly changing digital landscape.",
+  websites: "Website design, development and testing, for small and medium businesses and large corporates.",
+  cloud:
+    "Solution design and development on the leading cloud platforms (Azure and AWS) and some of the best DXPs and CMSs available (Sitecore and Optimizely).",
+  architecture:
+    "Reviews of existing and target-state architectures, with a focus on quality attributes and non-functional requirements such as performance and security.",
+  security:
+    "Hands-on assessments of how your solution performs and how well it stands up to cybersecurity threats in the age of AI.",
 };
 
-const TAB_LABEL: Record<ServiceId, string> = { sitecore: "Sitecore", dotnet: ".NET", azure: "Azure", digital: "Digital" };
+const TAB_LABEL: Record<ServiceId, string> = {
+  websites: "Websites",
+  cloud: "Cloud & DXP",
+  architecture: "Architecture",
+  security: "Security",
+};
 
 function ServiceTabs({ initial }: { initial?: ServiceId }) {
-  const [active, setActive] = useState<ServiceId>(initial ?? "sitecore");
+  const [active, setActive] = useState<ServiceId>(initial ?? "websites");
   const info = SERVICE_INFO[active];
   return (
     <div className="flex flex-col gap-4">
@@ -58,7 +65,6 @@ function ServiceTabs({ initial }: { initial?: ServiceId }) {
           {info.name}
         </span>
         <P>{SERVICES[active]}</P>
-        <P>Case studies, typical engagements and pricing approach will live here.</P>
       </div>
     </div>
   );
@@ -73,10 +79,16 @@ export function placeContent(id: PlaceId, posts: PostSummary[], service?: Servic
         body: (
           <>
             <P>
-              Erudit is an Australian IT consultancy. A senior lead runs every engagement, and we bring in trusted
-              specialists when a project needs more hands.
+              Erudit is a boutique Australian IT consultancy with a global mindset. Don&apos;t let the word
+              &ldquo;consultancy&rdquo; fool you: we do the work ourselves, and we&apos;re focused on tangible results for
+              our clients, delivered on time and on budget.
             </P>
-            <P>We work across Sitecore, .NET, Azure and digital marketing, from architecture to delivery.</P>
+            <P>
+              We specialise in websites for small businesses and large corporates, digital experience platforms
+              (Sitecore and Optimizely), cloud (Azure and AWS), architecture, solution and cybersecurity reviews, and
+              AI-enabled development and testing using custom LLM workflows and AI agents that run in your own
+              environment.
+            </P>
           </>
         ),
       };
@@ -86,10 +98,10 @@ export function placeContent(id: PlaceId, posts: PostSummary[], service?: Servic
         title: "The Workshop",
         body: (
           <ul className="flex list-disc flex-col gap-2 pl-5 text-[#d8d3c8]">
-            <li>Senior people only: the person you talk to is the person doing the work.</li>
-            <li>AI-assisted development and content management, used where it saves you time and money.</li>
-            <li>We fix long-standing issues in existing solutions, not just build new ones.</li>
-            <li>Solution design and architecture that your own team can maintain.</li>
+            <li>Experience with some of the world&apos;s biggest businesses and busiest websites</li>
+            <li>A hands-on, no-nonsense approach to delivery</li>
+            <li>Deep expertise in good old-fashioned computer science, solution design and system architecture</li>
+            <li>AI-enabled delivery that keeps our solutions cost-effective</li>
           </ul>
         ),
       };
@@ -105,6 +117,7 @@ export function placeContent(id: PlaceId, posts: PostSummary[], service?: Servic
         title: "The Newsstand",
         body: (
           <div className="flex flex-col gap-4">
+            <P>Notes from our work: what we&apos;re building, testing and learning.</P>
             {posts.map((post) => (
               <Link
                 key={post.slug}
@@ -128,6 +141,7 @@ export function placeContent(id: PlaceId, posts: PostSummary[], service?: Servic
         title: "The Phone Box",
         body: (
           <div className="flex flex-col gap-3">
+            <P>Tell us about your project.</P>
             <a
               href="mailto:hello@erudit.com.au"
               className="flex h-12 items-center justify-center rounded-md bg-[#e8453c] font-semibold text-white"
@@ -135,10 +149,7 @@ export function placeContent(id: PlaceId, posts: PostSummary[], service?: Servic
               Email hello@erudit.com.au
             </a>
             <span className="flex h-12 items-center justify-center rounded-md border border-dashed border-[#4a4f5e] text-sm text-[#a7a296]">
-              Book a call (coming next)
-            </span>
-            <span className="flex h-12 items-center justify-center rounded-md border border-dashed border-[#4a4f5e] text-sm text-[#a7a296]">
-              Send a message (coming next)
+              Send us a message (form coming soon)
             </span>
           </div>
         ),

@@ -228,7 +228,7 @@ function buildWorld(town: Town, scene: THREE.Scene, track: <T extends Disposable
         break;
       }
       case "stall": {
-        const info = SERVICE_INFO[s.service ?? "sitecore"];
+        const info = SERVICE_INFO[s.service ?? "websites"];
         mbTimber.walls(x0, z0, x1, z1, 0, h, timber.w, timber.h);
         mbTimber.top(x0, z0, x1, z1, h, timber.w);
         // Goods on the counter in the service colour.

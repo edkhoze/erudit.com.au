@@ -463,7 +463,13 @@ export function awningTexture(color: string, label: string) {
   rect(ctx, "rgba(0,0,0,0.25)", 0, 0, W, 3);
   // Name plate
   rect(ctx, "#1e2129", 6, H / 2 - 13, W - 12, 26);
-  ctx.font = `bold ${label.length > 6 ? 15 : 18}px monospace`;
+  // Shrink long names until they fit the plate.
+  let size = 18;
+  ctx.font = `bold ${size}px monospace`;
+  while (ctx.measureText(label).width > W - 18 && size > 9) {
+    size -= 1;
+    ctx.font = `bold ${size}px monospace`;
+  }
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#f6f1e6";

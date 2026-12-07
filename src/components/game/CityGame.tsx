@@ -370,9 +370,6 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
               </button>
             </div>
             {content.body}
-            <span className="text-[10px] text-[#8a857a]" style={PIXEL_FONT}>
-              Draft copy for the prototype
-            </span>
           </div>
         </div>
       )}
