@@ -255,9 +255,6 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
       {!started && (
         <div className="absolute inset-0 flex items-center justify-center bg-[#15171c]/75 p-6">
           <div className="flex max-w-md flex-col gap-5 rounded-lg border border-[#3a3f4b] bg-[#1e2129] p-6 sm:p-8">
-            <span className="text-xs text-[#a7a296]" style={PIXEL_FONT}>
-              Prototype v0.2
-            </span>
             <h1 className="text-3xl font-bold" style={PIXEL_FONT}>
               Erudit
             </h1>

@@ -13,6 +13,8 @@ test("starts without errors and shows the minimap", async ({ page }) => {
   await expect(page).toHaveTitle("Play | Erudit");
   const start = page.getByRole("button", { name: "Start walking" });
   await expect(start).toBeEnabled({ timeout: 15_000 });
+  // No leftovers from development.
+  await expect(page.getByText(/prototype|draft copy/i)).toHaveCount(0);
   // The start screen lists the five stops, in order.
   const stops = page.getByRole("listitem");
   for (const id of SECTION_ORDER) {
