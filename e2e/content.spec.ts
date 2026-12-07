@@ -108,6 +108,23 @@ test.describe("game", () => {
     await expect(page).toHaveURL(`${SECTIONS.market.path}#${SERVICES.security.slug}`);
   });
 
+  for (const id of SECTION_ORDER) {
+    test(`a link to ${SECTIONS[id].place} leaves the visitor standing there`, async ({ page }) => {
+      await openPage(page, `/play?visit=${id}`);
+      await page.getByRole("button", { name: "Start walking" }).click();
+      await page.getByRole("button", { name: "Back outside" }).click();
+      // The "Enter …" prompt (keyboard) or button (touch) only shows at a door.
+      await expect(page.getByRole("button", { name: new RegExp(`Enter ${SECTIONS[id].place}`) })).toBeVisible();
+    });
+  }
+
+  test("a stall link leaves the visitor at that stall", async ({ page }) => {
+    await openPage(page, "/play?visit=market&service=cloud");
+    await page.getByRole("button", { name: "Start walking" }).click();
+    await page.getByRole("button", { name: "Back outside" }).click();
+    await expect(page.getByRole("button", { name: /Enter (Cloud & DXP stall|CLOUD & DXP)/ })).toBeVisible();
+  });
+
   test("a market stall link opens on that service", async ({ page }) => {
     await openPage(page, "/play?visit=market&service=architecture");
     await page.getByRole("button", { name: "Start walking" }).click();

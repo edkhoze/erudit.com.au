@@ -87,7 +87,9 @@ Each section has its own page, so search engines, links and the game can point a
 - The home page still shows every section, as an overview. The header and the street link to the
   pages; the current page is underlined in its colour and marked `aria-current`.
 - Each section page ends with tour links: **Next stop** (in the game's order, then back to the
-  start) and **See it in the game** (`/play?visit=<place>`; services link to their stall).
+  start) and **See it in the game** (`/play?visit=<place>`; services link to their stall). The game
+  puts the visitor on that place's door mat, facing it, and opens its panel; closing the panel
+  leaves them standing there, and the guide arrow points on to the next unvisited place.
 - In the game, every panel has **Open this page on the website**, back to the same page (a stall
   goes to its service's anchor).
 - Every page has its own title, description (built from the agreed copy) and canonical URL on

@@ -11,6 +11,8 @@ import {
   WORLD_D,
   WORLD_W,
   areaAt,
+  doorFor,
+  facingAt,
 } from "@/components/game/map";
 
 const town = buildTown();
@@ -99,5 +101,34 @@ describe("town layout", () => {
     expect(areaAt(town, 30, 72.5)).toBe("The Market");
     expect(areaAt(town, 82, 72)).toBe("Newsstand Park");
     expect(areaAt(town, town.spawn.x, town.spawn.z)).toBe("Town Square");
+  });
+});
+
+describe("placing the visitor at a place (links from the website)", () => {
+  it("finds the main door of every place, and each stall's own door", () => {
+    for (const id of PLACE_ORDER) expect(doorFor(town, id).service).toBeUndefined();
+    for (const id of SERVICE_ORDER) expect(doorFor(town, "market", id).service).toBe(id);
+  });
+
+  it("falls back to the main door for a service the place doesn't have", () => {
+    expect(doorFor(town, "hq", "cloud")).toEqual(doorFor(town, "hq"));
+  });
+
+  it("faces the visitor towards the building", () => {
+    const facing = (id: (typeof PLACE_ORDER)[number]) => {
+      const d = doorFor(town, id);
+      return facingAt(town, d.x, d.z);
+    };
+    // HQ, the Workshop and the Newsstand have their doors on the south side: face north.
+    for (const id of ["hq", "workshop", "news"] as const) expect(Math.abs(facing(id)), id).toBeLessThan(0.01);
+    // The Phone Box's door faces east, so the visitor looks west at it.
+    expect(facing("phone")).toBeCloseTo(-Math.PI / 2, 2);
+    // Stalls on the west side of the aisle are to the visitor's west, and the other way round.
+    const stall = (s: (typeof SERVICE_ORDER)[number]) => {
+      const d = doorFor(town, "market", s);
+      return facingAt(town, d.x, d.z);
+    };
+    expect(stall("websites")).toBeCloseTo(-Math.PI / 2, 2);
+    expect(stall("cloud")).toBeCloseTo(Math.PI / 2, 2);
   });
 });

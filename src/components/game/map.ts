@@ -144,6 +144,31 @@ export function makeCollider(town: Town) {
   };
 }
 
+/** The door for a place, or for one market stall. Falls back to the place's main door. */
+export function doorFor(town: Town, place: PlaceId, service?: ServiceId): Door {
+  const main = town.doors.find((d) => d.place === place && !d.service)!;
+  if (!service) return main;
+  return town.doors.find((d) => d.place === place && d.service === service) ?? main;
+}
+
+const BUILDING_KINDS: StructureKind[] = ["office", "warehouse", "stall", "kiosk", "phonebox"];
+
+/**
+ * Heading (0 = north, clockwise, radians) from a door to the nearest building, so a visitor
+ * placed on the door mat faces the place they came to see.
+ */
+export function facingAt(town: Town, x: number, z: number): number {
+  let best = { d: Infinity, dx: 0, dz: -1 };
+  for (const s of town.structures) {
+    if (!BUILDING_KINDS.includes(s.kind)) continue;
+    const cx = Math.max(s.x0, Math.min(x, s.x1));
+    const cz = Math.max(s.z0, Math.min(z, s.z1));
+    const d = Math.hypot(cx - x, cz - z);
+    if (d < best.d) best = { d, dx: cx - x, dz: cz - z };
+  }
+  return Math.atan2(best.dx, -best.dz);
+}
+
 export function areaAt(town: Town, x: number, z: number): string {
   for (const a of town.areas) if (x >= a.x0 && x < a.x1 && z >= a.z0 && z < a.z1) return a.name;
   return "Town Square";

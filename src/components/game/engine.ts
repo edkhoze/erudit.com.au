@@ -5,6 +5,8 @@ import * as THREE from "three";
 import {
   areaAt,
   buildTown,
+  doorFor,
+  facingAt,
   makeCollider,
   WALK_RADIUS,
   PLACE_INFO,
@@ -39,6 +41,8 @@ export interface Game {
   setVisited(ids: PlaceId[]): void;
   action(): void;
   getPlayer(): { x: number; z: number; heading: number };
+  /** Put the visitor on a place's door mat (or a stall's), facing it, with the camera there. */
+  placeAt(place: PlaceId, service?: ServiceId): void;
 }
 
 interface Options {
@@ -692,6 +696,14 @@ export function createGame(container: HTMLElement, opts: Options): Game {
       if (changed) drawSigns();
     },
     action,
+    placeAt(place, service) {
+      const door = doorFor(town, place, service);
+      Object.assign(player, { x: door.x, z: door.z, vx: 0, vz: 0, heading: facingAt(town, door.x, door.z) });
+      cam.x = player.x;
+      cam.z = player.z;
+      keys.clear();
+      pushHud();
+    },
     getPlayer() {
       return { x: player.x, z: player.z, heading: player.heading };
     },

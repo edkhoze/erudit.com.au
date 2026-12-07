@@ -102,16 +102,20 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
     game.setTarget(PLACE_ORDER.find((id) => !visited.includes(id)) ?? null);
   }, [game, hud, visited]);
 
-  // Start walking. A link such as /play?visit=market&service=cloud opens that place straight away.
+  // Start walking. A link such as /play?visit=market&service=cloud puts the visitor at that place
+  // and opens it straight away.
   const start = useCallback(() => {
     setStarted(true);
     const params = new URLSearchParams(window.location.search);
     const place = params.get("visit") as PlaceId | null;
     if (!place || !PLACE_ORDER.includes(place)) return;
-    const service = params.get("service") as ServiceId | null;
-    setOpen({ place, service: service && SERVICE_ORDER.includes(service) ? service : undefined });
+    const param = params.get("service") as ServiceId | null;
+    const service = param && SERVICE_ORDER.includes(param) ? param : undefined;
+    // Stand the visitor at that place, so closing the panel leaves them there, not at the start.
+    game?.placeAt(place, service);
+    setOpen({ place, service });
     setVisited((v) => (v.includes(place) ? v : [...v, place]));
-  }, []);
+  }, [game]);
 
   const chooseTarget = useCallback(
     (id: PlaceId) => {
