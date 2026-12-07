@@ -4,6 +4,7 @@ import { openPage } from "./helpers";
 
 /**
  * Launch basics: security headers, the www redirect and the social preview image.
+ * (The image's screenshot is with the other screenshots, in visual.spec.ts.)
  * These don't depend on the screen size, so they run once (desktop project).
  */
 
@@ -50,8 +51,3 @@ for (const path of ["/", SECTIONS.hq.path, "/blog/antigravity"]) {
     expect(img.headers()["content-type"]).toBe("image/png");
   });
 }
-
-test("the social preview image looks right", async ({ page }) => {
-  await page.goto("/opengraph-image");
-  await expect(page).toHaveScreenshot("social-preview.png");
-});

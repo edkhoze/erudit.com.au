@@ -3,7 +3,9 @@ import { SECTION_ORDER, SECTIONS } from "../src/content/site";
 import { openPage } from "./helpers";
 
 /**
- * Visual regression tests. Each screenshot is compared against the baseline in
+ * Visual regression tests. Every screenshot test lives in this file, inside the "visual" group:
+ * CI skips that group by name, because the baselines are recorded on Windows.
+ * Each screenshot is compared against the baseline in
  * e2e/__screenshots__/<platform>/<project>/. After an intentional design change, run
  * `npm run test:e2e:update` and commit the new images.
  *
@@ -62,5 +64,11 @@ test.describe("visual", () => {
   test("not found page", async ({ page }) => {
     await openPage(page, "/this-page-does-not-exist");
     await expect(page).toHaveScreenshot("not-found.png");
+  });
+
+  test("social preview image", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "The image is the same at every screen size");
+    await page.goto("/opengraph-image");
+    await expect(page).toHaveScreenshot("social-preview.png");
   });
 });
