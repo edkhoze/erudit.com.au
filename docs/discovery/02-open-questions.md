@@ -1,5 +1,25 @@
 # Open questions for the redesign
 
+## Answers so far (2026-12-04)
+
+- **Q1:** present Erudit as a **company** ("we"). It's mostly Ed, with others hired per project.
+- **Q2:** target services and ideal client are **not decided yet**. Come back to it.
+- **Q4/Q8:** offer **all three**: email, book a call, contact form. Default address
+  **hello@erudit.com.au**. An email-sending service is needed.
+- **Q10/Q11:** the ETF tool has been removed.
+- **Q18:** work on **feature branches** with Vercel previews and PRs. Never push straight to `main`.
+- Design direction: a game-like site (see `../design/01-game-concept.md`).
+
+**Update 2026-12-07:**
+
+- **Q2 answered:** services are websites (SMEs and corporates), Cloud & DXP (Azure, AWS,
+  Sitecore, Optimizely), architecture reviews, and performance & security assessments, plus
+  AI-enabled delivery. Full copy: `../content/01-site-copy.md`.
+- **Q4/Q8 changed:** email **eljefe@erudit.com.au** (Zoho mailbox, replaces hello@) plus a contact
+  form through FormWit, on the website and in the game. Call booking dropped for now.
+- **Q6:** one post so far; more will be added over time. The blog intro avoids promising a schedule.
+- Regular website redesign: three options on a design canvas, see `../design/02-website-options.md`.
+
 Answer inline (or just tell me in chat). **Bold** = blocks work; the rest can default.
 
 ## A. Business & positioning

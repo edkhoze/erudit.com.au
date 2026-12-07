@@ -1,50 +1,29 @@
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PostCard, StopLabel, TourLinks } from "@/components/site/HomeSections";
+import { BLOG, SECTIONS } from "@/content/site";
 import { getSortedPostsData } from "@/lib/posts";
+import { sectionMetadata } from "@/lib/seo";
 
-export const metadata = {
-    title: "Blog | Erudit Consulting",
-    description: "Insights on Sitecore, .NET, Azure, and Digital Marketing.",
-};
+export const metadata = sectionMetadata("news");
 
 export default function BlogIndex() {
-    const posts = getSortedPostsData();
-
-    return (
-        <div className="container px-4 md:px-8 max-w-screen-2xl py-20">
-            <div className="mb-12 text-center">
-                <h1 className="text-4xl font-extrabold tracking-tight mb-4">Insights & Articles</h1>
-                <p className="text-muted-foreground max-w-2xl mx-auto">
-                    Explore our latest thoughts on technology, strategy, and AI / LLMs.
-                </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {posts.map((post) => (
-                    <Link key={post.slug} href={`/blog/${post.slug}`}>
-                        <Card className="h-full bg-card/50 backdrop-blur border-primary/10 hover:border-primary/30 transition-all hover:shadow-lg hover:shadow-primary/5 group">
-                            <CardHeader>
-                                <div className="text-sm text-primary mb-2">{post.date}</div>
-                                <CardTitle className="group-hover:text-primary transition-colors line-clamp-2">
-                                    {post.title}
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-muted-foreground line-clamp-3">
-                                    {post.excerpt}
-                                </p>
-                                <div className="mt-4 flex flex-wrap gap-2">
-                                    {post.tags?.map((tag) => (
-                                        <span key={tag} className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            </CardContent>
-                        </Card>
-                    </Link>
-                ))}
-            </div>
+  const posts = getSortedPostsData();
+  return (
+    <div className="bg-meadow">
+      <div className="mx-auto flex max-w-[900px] flex-col gap-10 px-5 py-12 sm:px-8 sm:py-16">
+        <div className="flex flex-col gap-2.5">
+          <StopLabel id="news" />
+          <h1 className="m-0 font-display text-[40px] leading-tight font-bold tracking-tight sm:text-[52px]">
+            {SECTIONS.news.title}
+          </h1>
+          <p className="m-0 text-lg leading-relaxed text-body">{BLOG.intro}</p>
         </div>
-    );
+        <div className="flex flex-col gap-6">
+          {posts.map((post) => (
+            <PostCard key={post.slug} post={post} level="h2" />
+          ))}
+        </div>
+        <TourLinks id="news" />
+      </div>
+    </div>
+  );
 }

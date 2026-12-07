@@ -1,6 +1,6 @@
 ---
-title: "My Thoughts on Google's Antigravity IDE"
-date: "2024-11-27"
+title: "Thoughts on Google's Antigravity IDE"
+date: "2025-11-27"
 excerpt: "Google's Antigravity IDE is a game-changer for software development. Built on VS Code, it integrates advanced AI agents for a seamless workflow."
 tags: ["Antigravity", "IDE", "Google", "AI", "LLM", "Software Development"]
 ---
