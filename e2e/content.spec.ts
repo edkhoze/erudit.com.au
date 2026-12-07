@@ -8,6 +8,7 @@ import {
   SECTIONS,
   SERVICE_ORDER,
   SERVICES,
+  TOUR,
   WHO_WE_ARE,
   type SectionId,
 } from "../src/content/site";
@@ -40,10 +41,27 @@ test.describe("website", () => {
     });
   }
 
+  for (const id of SECTION_ORDER) {
+    test(`${SECTIONS[id].path} shows the ${SECTIONS[id].title} copy`, async ({ page }) => {
+      await openPage(page, SECTIONS[id].path);
+      const text = squash(await page.locator("main").innerText());
+      expect(text).toContain(SECTIONS[id].title);
+      for (const line of COPY[id]) expect(text).toContain(squash(line));
+    });
+  }
+
+  test("each service has an anchor on the services page", async ({ page }) => {
+    for (const id of SERVICE_ORDER) {
+      await openPage(page, `${SECTIONS.market.path}#${SERVICES[id].slug}`);
+      await expect(page.locator(`#${SERVICES[id].slug}`)).toBeInViewport();
+      await expect(page.locator(`#${SERVICES[id].slug}`).getByRole("heading", { level: 2 })).toHaveText(SERVICES[id].name);
+    }
+  });
+
   test("home page names every service", async ({ page }) => {
     await openPage(page);
     for (const id of SERVICE_ORDER) {
-      await expect(page.locator(`#service-${id}`).getByRole("heading", { level: 3 })).toHaveText(SERVICES[id].name);
+      await expect(page.locator(`[data-service="${id}"]`).getByRole("heading", { level: 3 })).toHaveText(SERVICES[id].name);
     }
   });
 
@@ -73,6 +91,22 @@ test.describe("game", () => {
       for (const line of COPY[id]) expect(text).toContain(squash(line));
     });
   }
+
+  test("each panel links to the same section on the website", async ({ page }) => {
+    for (const id of SECTION_ORDER.filter((s) => s !== "news")) {
+      await openPage(page, `/play?visit=${id}`);
+      await page.getByRole("button", { name: "Start walking" }).click();
+      await page.getByRole("dialog").getByRole("link", { name: TOUR.openAsPage }).click();
+      await expect(page).toHaveURL(SECTIONS[id].path);
+    }
+  });
+
+  test("a market stall's panel links to that service on the website", async ({ page }) => {
+    await openPage(page, "/play?visit=market&service=security");
+    await page.getByRole("button", { name: "Start walking" }).click();
+    await page.getByRole("dialog").getByRole("link", { name: TOUR.openAsPage }).click();
+    await expect(page).toHaveURL(`${SECTIONS.market.path}#${SERVICES.security.slug}`);
+  });
 
   test("a market stall link opens on that service", async ({ page }) => {
     await openPage(page, "/play?visit=market&service=architecture");

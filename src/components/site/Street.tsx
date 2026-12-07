@@ -64,7 +64,7 @@ export function Street() {
             return (
               <li key={id} className={id === "phone" ? "col-span-2 sm:col-span-1" : undefined}>
                 <Link
-                  href={id === "news" ? "/blog" : `#${s.anchor}`}
+                  href={s.path}
                   className="group flex flex-col items-center gap-2.5 text-ink no-underline"
                 >
                   {id === "market" ? (

@@ -6,6 +6,7 @@ import type { Game, HudState, NearDoor } from "./engine";
 import { COLS, PLACE_INFO, PLACE_ORDER, ROWS, SERVICE_INFO, SERVICE_ORDER, type PlaceId, type ServiceId, type Town } from "./map";
 import { drawMap, drawTownBase } from "./minimap";
 import { placeContent, type PostSummary } from "./content";
+import { SECTIONS, SERVICES, TOUR } from "@/content/site";
 
 const PIXEL_FONT = { fontFamily: "var(--font-pixel), monospace" };
 
@@ -381,6 +382,16 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
               </button>
             </div>
             {content.body}
+            {open && open.place !== "news" && (
+              <Link
+                href={
+                  open.service ? `${SECTIONS[open.place].path}#${SERVICES[open.service].slug}` : SECTIONS[open.place].path
+                }
+                className="text-sm text-[#f2b54a] underline underline-offset-4 hover:text-[#ffd58a]"
+              >
+                {TOUR.openAsPage}
+              </Link>
+            )}
           </div>
         </div>
       )}

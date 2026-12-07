@@ -20,7 +20,7 @@ npm run build
 | Path | What |
 |---|---|
 | `src/content/site.ts` | **All site copy**, shared by the website and the game. Edit words here. |
-| `src/app/` | Pages: home, `/blog`, `/blog/[slug]`, `/play` (the game), 404 |
+| `src/app/` | Pages: home, `/about`, `/why-us`, `/services`, `/blog`, `/blog/[slug]`, `/contact`, `/play` (the game), 404, `sitemap.xml`, `robots.txt` |
 | `src/components/site/` | Website header, footer, street and home sections (design option B) |
 | `src/components/game/` | The game: town data (`map.ts`), engine (`engine.ts`, three.js), character, textures drawn in code, minimap, panels (`content.tsx`), UI (`CityGame.tsx`) |
 | `content/blog/` | Blog posts in Markdown with front matter (`title`, `date`, `excerpt`, `tags`) |

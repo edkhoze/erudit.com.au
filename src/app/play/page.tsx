@@ -7,6 +7,7 @@ const pixel = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable:
 
 export const metadata: Metadata = {
   title: "Play | Erudit",
+  alternates: { canonical: "/play" },
   description: "Walk around the Erudit town to find out who we are, what makes us different and what we do.",
 };
 

@@ -38,6 +38,16 @@ test.describe("visual", () => {
     });
   }
 
+  for (const id of SECTION_ORDER.filter((s) => s !== "news")) {
+    test(`page: ${SECTIONS[id].path}`, async ({ page }) => {
+      await openPage(page, SECTIONS[id].path);
+      await expect(page).toHaveScreenshot(`page${SECTIONS[id].path.replace("/", "-")}.png`, {
+        fullPage: true,
+        mask: [page.getByTestId("copyright")],
+      });
+    });
+  }
+
   test("blog index", async ({ page }) => {
     await openPage(page, "/blog");
     await expect(page).toHaveScreenshot("blog-index.png", { fullPage: true, mask: [page.getByTestId("copyright")] });

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { SECTION_ORDER, SECTIONS } from "../src/content/site";
 import { openPage } from "./helpers";
 
 /**
@@ -11,6 +12,7 @@ const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-prac
 
 const PAGES: [string, string][] = [
   ["home page", "/"],
+  ...SECTION_ORDER.filter((id) => id !== "news").map((id): [string, string] => [`${SECTIONS[id].title} page`, SECTIONS[id].path]),
   ["blog", "/blog"],
   ["blog post", "/blog/antigravity"],
   ["not found page", "/this-page-does-not-exist"],

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { HERO, SECTION_ORDER, SECTIONS } from "@/content/site";
+import { HERO } from "@/content/site";
+import { MainNav } from "./MainNav";
 
 export function SiteHeader() {
   return (
@@ -13,20 +14,7 @@ export function SiteHeader() {
       >
         {HERO.playLabel}
       </Link>
-      <nav aria-label="Main" className="w-full md:ml-auto md:w-auto">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium sm:gap-x-5 sm:text-[15px]">
-          {SECTION_ORDER.map((id) => (
-            <li key={id}>
-              <Link
-                href={id === "news" ? "/blog" : `/#${SECTIONS[id].anchor}`}
-                className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:underline"
-              >
-                {SECTIONS[id].navLabel}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <MainNav />
     </header>
   );
 }

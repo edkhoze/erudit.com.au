@@ -22,6 +22,8 @@ export interface Section {
   place: string;
   /** In-page anchor on the home page. */
   anchor: string;
+  /** The section's own page. */
+  path: string;
   /** Bright colour for fills (game markers, badges). */
   color: string;
   /** Darker shade of the same colour that passes contrast as text on the light site. */
@@ -29,18 +31,19 @@ export interface Section {
 }
 
 export const SECTIONS: Record<SectionId, Section> = {
-  hq: { title: "Who we are", navLabel: "Who we are", place: "Erudit HQ", anchor: "who", color: "#3fc1d9", ink: "#0e6b7a" },
+  hq: { title: "Who we are", navLabel: "Who we are", place: "Erudit HQ", anchor: "who", path: "/about", color: "#3fc1d9", ink: "#0e6b7a" },
   workshop: {
     title: "What makes us different",
     navLabel: "Why us",
     place: "The Workshop",
     anchor: "different",
+    path: "/why-us",
     color: "#f0883c",
     ink: "#9a4410",
   },
-  market: { title: "Services", navLabel: "Services", place: "The Market", anchor: "services", color: "#e2508f", ink: "#9e2459" },
-  news: { title: "Blog", navLabel: "Blog", place: "The Newsstand", anchor: "blog", color: "#6cc04a", ink: "#2f6a19" },
-  phone: { title: "Contact", navLabel: "Contact", place: "The Phone Box", anchor: "contact", color: "#e8453c", ink: "#a8261f" },
+  market: { title: "Services", navLabel: "Services", place: "The Market", anchor: "services", path: "/services", color: "#e2508f", ink: "#9e2459" },
+  news: { title: "Blog", navLabel: "Blog", place: "The Newsstand", anchor: "blog", path: "/blog", color: "#6cc04a", ink: "#2f6a19" },
+  phone: { title: "Contact", navLabel: "Contact", place: "The Phone Box", anchor: "contact", path: "/contact", color: "#e8453c", ink: "#a8261f" },
 };
 
 export const HERO = {
@@ -73,6 +76,8 @@ export const SERVICE_ORDER: ServiceId[] = ["websites", "cloud", "architecture", 
 
 export interface Service {
   name: string;
+  /** Anchor on the services page: /services#<slug>. */
+  slug: string;
   /** Short label for tabs. */
   tab: string;
   /** Upper-case label painted on the market stall's awning. */
@@ -83,6 +88,7 @@ export interface Service {
 
 export const SERVICES: Record<ServiceId, Service> = {
   websites: {
+    slug: "websites",
     name: "Websites",
     tab: "Websites",
     awning: "WEBSITES",
@@ -90,6 +96,7 @@ export const SERVICES: Record<ServiceId, Service> = {
     text: "Website design, development and testing, for small and medium businesses and large corporates.",
   },
   cloud: {
+    slug: "cloud-dxp",
     name: "Cloud & DXP",
     tab: "Cloud & DXP",
     awning: "CLOUD & DXP",
@@ -97,6 +104,7 @@ export const SERVICES: Record<ServiceId, Service> = {
     text: "Solution design and development on the leading cloud platforms (Azure and AWS) and some of the best DXPs and CMSs available (Sitecore and Optimizely).",
   },
   architecture: {
+    slug: "architecture-reviews",
     name: "Architecture reviews",
     tab: "Architecture",
     awning: "ARCHITECTURE",
@@ -104,6 +112,7 @@ export const SERVICES: Record<ServiceId, Service> = {
     text: "Reviews of existing and target-state architectures, with a focus on quality attributes and non-functional requirements such as performance and security.",
   },
   security: {
+    slug: "performance-security",
     name: "Performance & security",
     tab: "Security",
     awning: "SECURITY",
@@ -126,6 +135,25 @@ export const CONTACT = {
   intro: "Tell us about your project.",
   emailLabel: `Email ${COMPANY.email}`,
   formNote: "A message form is coming soon. Until then, email us.",
+};
+
+// ---------- Moving between the website and the game ----------
+
+export const TOUR = {
+  seeInGame: "See it in the game",
+  nextStop: "Next stop",
+  backToStart: "Back to the start",
+  /** Link in a game panel to the same section on the website. */
+  openAsPage: "Open this page on the website",
+};
+
+/** Search and social descriptions for each section page, built from the agreed copy. */
+export const SECTION_DESCRIPTIONS: Record<SectionId, string> = {
+  hq: WHO_WE_ARE[0],
+  workshop: `${DIFFERENT[0]}. ${DIFFERENT[1]}.`,
+  market: `${SERVICE_ORDER.map((id) => SERVICES[id].name).join(", ")}.`,
+  news: BLOG.intro,
+  phone: `${CONTACT.intro} Email ${COMPANY.email}.`,
 };
 
 export const META = {

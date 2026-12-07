@@ -58,6 +58,14 @@ Tell us about your project.
 - Blog title changed from "My Thoughts on…" to "Thoughts on…" to match the "we" voice; its date was
   corrected to 2025-11-27.
 
+## Other copy in `site.ts`
+
+- Header labels: Who we are, Why us, Services, Blog, Contact.
+- Tour links on each section page: "Next stop", "See it in the game", "Back to the start"; in the
+  game: "Open this page on the website".
+- Search descriptions for the section pages are built from the agreed copy (first paragraph,
+  first two points, the service names, the blog intro, the contact line), not new wording.
+
 ## Still open
 
 - The hello@erudit.com.au alias in Zoho must exist before launch.

@@ -43,8 +43,7 @@ Each option has an accent colour tweak on the canvas (Tweaks panel).
 
 1. ~~Build the chosen design in the Next.js app~~ **Done** (below).
 2. ~~Share one source for the copy between the website and the game~~ **Done**: `src/content/site.ts`.
-3. Give each section a real URL (`/about`, `/services/...`) so the game and search engines point
-   at the same pages. **Next.**
+3. ~~Give each section a real URL~~ **Done** (see "Section pages" below).
 4. ~~Restyle `/blog` and `/blog/[slug]` to match~~ **Done.**
 5. Contact form (later, with Zoho and an email-sending service).
 
@@ -71,3 +70,27 @@ Differences from the canvas mock-up:
   and button).
 - The game accepts `/play?visit=<place>` (and `&service=<id>` for the market) to open a place
   straight after Start. Used by the tests; the website can link to it later.
+
+## Section pages (2026-12-07)
+
+Each section has its own page, so search engines, links and the game can point at it:
+
+| Section | Page | Place in the game |
+|---|---|---|
+| Who we are | `/about` | Erudit HQ |
+| What makes us different | `/why-us` | The Workshop |
+| Services | `/services` (each service at `/services#websites`, `#cloud-dxp`, `#architecture-reviews`, `#performance-security`) | The Market |
+| Blog | `/blog` | The Newsstand |
+| Contact | `/contact` | The Phone Box |
+
+- The paths live in `src/content/site.ts` (`path` on each section, `slug` on each service).
+- The home page still shows every section, as an overview. The header and the street link to the
+  pages; the current page is underlined in its colour and marked `aria-current`.
+- Each section page ends with tour links: **Next stop** (in the game's order, then back to the
+  start) and **See it in the game** (`/play?visit=<place>`; services link to their stall).
+- In the game, every panel has **Open this page on the website**, back to the same page (a stall
+  goes to its service's anchor).
+- Every page has its own title, description (built from the agreed copy) and canonical URL on
+  `https://erudit.com.au`. `/sitemap.xml` and `/robots.txt` are generated.
+- Separate pages per service (`/services/<slug>`) are left for later: with one sentence each they
+  would be thin pages. They make sense once there are case studies or more detail.

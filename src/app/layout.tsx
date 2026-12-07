@@ -6,6 +6,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { META } from "@/content/site";
+import { SITE_URL } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-grotesk" });
@@ -13,9 +14,10 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], vari
 const pixel = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-silkscreen" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: META.title,
   description: META.description,
-  openGraph: { title: META.title, description: META.description, siteName: "Erudit", locale: "en_AU", type: "website" },
+  openGraph: { title: META.title, description: META.description, url: "/", siteName: "Erudit", locale: "en_AU", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

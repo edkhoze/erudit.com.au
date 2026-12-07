@@ -2,7 +2,10 @@ import { Street } from "@/components/site/Street";
 import { Contact, Different, LatestPosts, Services, WhoWeAre } from "@/components/site/HomeSections";
 import { HERO } from "@/content/site";
 import { getSortedPostsData } from "@/lib/posts";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const posts = getSortedPostsData().map(({ slug, title, date, excerpt }) => ({ slug, title, date, excerpt }));

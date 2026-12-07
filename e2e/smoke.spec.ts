@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { HERO, META, SECTION_ORDER, SECTIONS } from "../src/content/site";
+import { HERO, META, SECTION_DESCRIPTIONS, SECTION_ORDER, SECTIONS, TOUR } from "../src/content/site";
 import { openPage, watchErrors } from "./helpers";
 
 /** Behaviour checks: things that should keep working whatever the design. */
@@ -25,25 +25,64 @@ test("every section is on the home page", async ({ page }) => {
   }
 });
 
-test("header links go to their sections and the blog", async ({ page }) => {
+test("header links open each section's page and mark it as current", async ({ page }) => {
   await openPage(page);
   const nav = page.getByRole("navigation", { name: "Main" });
-  for (const id of SECTION_ORDER.filter((s) => s !== "news")) {
-    await nav.getByRole("link", { name: SECTIONS[id].navLabel, exact: true }).click();
-    await expect(page.locator(`#${SECTIONS[id].anchor}`)).toBeInViewport();
+  for (const id of SECTION_ORDER) {
+    const link = nav.getByRole("link", { name: SECTIONS[id].navLabel, exact: true });
+    await link.click();
+    await expect(page).toHaveURL(SECTIONS[id].path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(SECTIONS[id].title);
+    await expect(link).toHaveAttribute("aria-current", "page");
+    await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
   }
-  await nav.getByRole("link", { name: SECTIONS.news.navLabel, exact: true }).click();
-  await expect(page).toHaveURL("/blog");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(SECTIONS.news.title);
 });
 
-test("each building on the street leads to its section", async ({ page }) => {
+test("each building on the street opens its page", async ({ page }) => {
   await openPage(page);
   const street = page.getByRole("list", { name: "Places in the Erudit town" });
-  await street.getByRole("link", { name: new RegExp(SECTIONS.market.title) }).click();
-  await expect(page.locator(`#${SECTIONS.market.anchor}`)).toBeInViewport();
-  await street.getByRole("link", { name: new RegExp(SECTIONS.phone.title) }).click();
-  await expect(page.locator(`#${SECTIONS.phone.anchor}`)).toBeInViewport();
+  for (const id of ["market", "phone"] as const) {
+    await street.getByRole("link", { name: new RegExp(SECTIONS[id].title) }).click();
+    await expect(page).toHaveURL(SECTIONS[id].path);
+    await page.goBack();
+  }
+});
+
+for (const id of SECTION_ORDER) {
+  test(`${SECTIONS[id].path} has its own title, description and canonical URL`, async ({ page }) => {
+    const errors = watchErrors(page);
+    await openPage(page, SECTIONS[id].path);
+    await expect(page).toHaveTitle(`${SECTIONS[id].title} | Erudit`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", SECTION_DESCRIPTIONS[id]);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://erudit.com.au${SECTIONS[id].path}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    expect(errors()).toEqual([]);
+  });
+}
+
+test("the tour links walk through every page in order, then back to the start", async ({ page }) => {
+  await openPage(page, SECTIONS[SECTION_ORDER[0]].path);
+  for (const next of SECTION_ORDER.slice(1)) {
+    await page.getByRole("navigation", { name: "Tour" }).getByRole("link", { name: new RegExp(SECTIONS[next].title) }).click();
+    await expect(page).toHaveURL(SECTIONS[next].path);
+  }
+  await page.getByRole("link", { name: TOUR.backToStart }).click();
+  await expect(page).toHaveURL("/");
+});
+
+test("See it in the game opens that place in the game", async ({ page }) => {
+  await openPage(page, SECTIONS.workshop.path);
+  await page.getByRole("navigation", { name: "Tour" }).getByRole("link", { name: TOUR.seeInGame }).click();
+  await expect(page).toHaveURL("/play?visit=workshop");
+  await page.getByRole("button", { name: "Start walking" }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { level: 2 })).toHaveText(SECTIONS.workshop.place);
+});
+
+test("sitemap and robots.txt are served", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const id of SECTION_ORDER) expect(sitemap).toContain(`<loc>https://erudit.com.au${SECTIONS[id].path}</loc>`);
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://erudit.com.au/sitemap.xml");
 });
 
 test("Play the tour opens the game", async ({ page }) => {
@@ -89,7 +128,7 @@ test("unknown URLs show the Not Found page", async ({ page }) => {
   await expect(page).toHaveURL("/");
 });
 
-for (const url of ["/", "/blog", "/blog/antigravity"]) {
+for (const url of ["/", ...SECTION_ORDER.map((id) => SECTIONS[id].path), "/blog/antigravity"]) {
   test(`no horizontal scrolling on ${url}`, async ({ page }) => {
     await openPage(page, url);
     const overflow = await page.evaluate(
