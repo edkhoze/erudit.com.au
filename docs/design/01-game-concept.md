@@ -125,7 +125,7 @@ content.
 | Engine | `engine.ts` | Walking only, smooth acceleration, box and circle collisions, camera tilted slightly so fronts and faces show, closer view on portrait phones |
 | Guidance | `engine.ts` | A floating sign and a bouncing arrow over each place (fades when you're close, hidden once visited); an arrow at the visitor's feet points to the next place; coloured rings on the ground at each door |
 | Map | `minimap.ts`, `CityGame.tsx` | Corner minimap (numbered places, ticks when visited, pulsing target, visitor arrow); tap it or press M for a full map where you pick a destination |
-| Content | `content.tsx` | Services shown as tabs; each market stall opens its own tab |
+| Content | `content.tsx` | Services shown as tabs; each market stall opens its own tab. Copy: see `docs/content/01-site-copy.md` |
 
 The places, in the suggested order (the guide follows it and moves on after each visit):
 
@@ -133,7 +133,7 @@ The places, in the suggested order (the guide follows it and moves on after each
 |---|---|---|---|
 | 1 | Who we are | Erudit HQ | Glass office, name on the roof, canopy over the doors, flower beds |
 | 2 | What makes us different | The Workshop | Ribbed metal shed with a saw-tooth roof (glazing faces south, as in Australia), orange roller door, crates |
-| 3 | Services | The Market | Four stalls with striped awnings: Sitecore, .NET, Azure, Digital |
+| 3 | Services | The Market | Four stalls with striped awnings: Websites, Cloud & DXP, Architecture, Security (changed 2026-12-07 with the agreed copy) |
 | 4 | Blog | The Newsstand | Green-and-white kiosk in a park with paths and benches |
 | 5 | Contact | The Phone Box | Red phone box on the square, next to where you start |
 

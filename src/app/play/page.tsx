@@ -7,7 +7,7 @@ const pixel = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable:
 
 export const metadata: Metadata = {
   title: "Play | Erudit",
-  description: "Drive around Erudit's city to find out who we are and what we do.",
+  description: "Walk around the Erudit town to find out who we are, what makes us different and what we do.",
 };
 
 export default function PlayPage() {

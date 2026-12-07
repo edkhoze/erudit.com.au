@@ -5,14 +5,14 @@ import * as THREE from "three";
 import {
   areaAt,
   buildTown,
-  groundSolid,
+  makeCollider,
+  WALK_RADIUS,
   PLACE_INFO,
   SERVICE_INFO,
   WORLD_D,
   WORLD_W,
   type PlaceId,
   type ServiceId,
-  type Structure,
   type Town,
 } from "./map";
 import * as T from "./textures";
@@ -48,7 +48,7 @@ interface Options {
   onEnter(door: NearDoor): void;
 }
 
-const WALK = { speed: 12, accel: 12, radius: 1 };
+const WALK = { speed: 12, accel: 12, radius: WALK_RADIUS };
 const PIXEL_SCALE = 2;
 const VIEW_UNITS = 34; // world units visible across the shorter side of the screen
 const TILT = 0.18; // camera sits a little south of the visitor, so faces and fronts show
@@ -503,27 +503,7 @@ export function createGame(container: HTMLElement, opts: Options): Game {
   const down = (...codes: string[]) => codes.some((c) => keys.has(c));
 
   // ----- collisions -----
-  const solids = town.structures.filter((s) => s.kind !== "fountain");
-  const round = town.structures
-    .filter((s) => s.kind === "fountain")
-    .map((s) => ({ x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2, r: (s.x1 - s.x0) / 2 }))
-    .concat(town.trees.map((t) => ({ x: t.x, z: t.z, r: 0.45 })));
-
-  const hitsBox = (s: Structure, x: number, z: number, r: number) => {
-    const cx = Math.max(s.x0, Math.min(x, s.x1));
-    const cz = Math.max(s.z0, Math.min(z, s.z1));
-    return (x - cx) ** 2 + (z - cz) ** 2 < r * r;
-  };
-  const collides = (x: number, z: number, r: number) => {
-    if (groundSolid(town, x, z)) return true;
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      if (groundSolid(town, x + Math.cos(a) * r, z + Math.sin(a) * r)) return true;
-    }
-    for (const s of solids) if (hitsBox(s, x, z, r)) return true;
-    for (const c of round) if ((x - c.x) ** 2 + (z - c.z) ** 2 < (r + c.r) ** 2) return true;
-    return false;
-  };
+  const collides = makeCollider(town);
 
   // ----- doors -----
   const nearDoor = (): NearDoor | null => {

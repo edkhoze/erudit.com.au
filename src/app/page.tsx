@@ -1,28 +1,32 @@
-import { Hero } from "@/components/Hero";
-import { Services } from "@/components/Services";
-import { LatestPosts } from "@/components/LatestPosts";
-import { About } from "@/components/About";
+import { Street } from "@/components/site/Street";
+import { Contact, Different, LatestPosts, Services, WhoWeAre } from "@/components/site/HomeSections";
+import { HERO } from "@/content/site";
+import { getSortedPostsData } from "@/lib/posts";
+import Link from "next/link";
 
 export default function Home() {
+  const posts = getSortedPostsData().map(({ slug, title, date, excerpt }) => ({ slug, title, date, excerpt }));
   return (
-    <div className="flex flex-col min-h-screen">
-      <Hero />
-      <About />
-      <Services />
-      <LatestPosts />
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-muted/30">
-        <div className="container px-4 md:px-8 max-w-screen-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-6">Let&apos;s get to work</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Reach out and have a chat about how Erudit can help you.
-          </p>
-          <a href="mailto:jobs@edkhoze.com" className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
-            Get in Touch
-          </a>
-        </div>
+    <>
+      <section className="mx-auto flex max-w-[1200px] flex-col items-start gap-[22px] px-5 pt-10 pb-10 sm:px-8 sm:pt-16">
+        <span className="font-pixel text-[13px] tracking-wide text-muted">{HERO.kicker.toUpperCase()}</span>
+        <h1 className="m-0 max-w-[900px] font-display text-[40px] leading-[1.04] font-bold tracking-[-0.03em] sm:text-[56px] lg:text-[68px]">
+          {HERO.headline}
+        </h1>
+        <p className="m-0 max-w-[640px] text-lg leading-relaxed text-body sm:text-[19px]">{HERO.lead}</p>
+        <Link
+          href="/play"
+          className="retro-sm inline-flex h-[52px] items-center bg-amber px-6 font-bold text-ink no-underline hover:bg-[#ffc95f]"
+        >
+          {HERO.playLabel}
+        </Link>
       </section>
-    </div>
+      <Street />
+      <WhoWeAre />
+      <Different />
+      <Services />
+      <LatestPosts posts={posts} />
+      <Contact />
+    </>
   );
 }

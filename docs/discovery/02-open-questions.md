@@ -10,6 +10,16 @@
 - **Q18:** work on **feature branches** with Vercel previews and PRs. Never push straight to `main`.
 - Design direction: a game-like site (see `../design/01-game-concept.md`).
 
+**Update 2026-12-07:**
+
+- **Q2 answered:** services are websites (SMEs and corporates), Cloud & DXP (Azure, AWS,
+  Sitecore, Optimizely), architecture reviews, and performance & security assessments, plus
+  AI-enabled delivery. Full copy: `../content/01-site-copy.md`.
+- **Q4/Q8 changed:** email now, a simple contact form later (website + pop-up in the game).
+  Call booking dropped for now. Zoho alias and form: later.
+- **Q6:** one post so far; more will be added over time. The blog intro avoids promising a schedule.
+- Regular website redesign: three options on a design canvas, see `../design/02-website-options.md`.
+
 Answer inline (or just tell me in chat). **Bold** = blocks work; the rest can default.
 
 ## A. Business & positioning

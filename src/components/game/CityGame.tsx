@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Game, HudState, NearDoor } from "./engine";
-import { COLS, PLACE_INFO, PLACE_ORDER, ROWS, SERVICE_INFO, type PlaceId, type Town } from "./map";
+import { COLS, PLACE_INFO, PLACE_ORDER, ROWS, SERVICE_INFO, SERVICE_ORDER, type PlaceId, type ServiceId, type Town } from "./map";
 import { drawMap, drawTownBase } from "./minimap";
 import { placeContent, type PostSummary } from "./content";
 
@@ -100,6 +100,17 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
     if (current && !visited.includes(current)) return;
     game.setTarget(PLACE_ORDER.find((id) => !visited.includes(id)) ?? null);
   }, [game, hud, visited]);
+
+  // Start walking. A link such as /play?visit=market&service=cloud opens that place straight away.
+  const start = useCallback(() => {
+    setStarted(true);
+    const params = new URLSearchParams(window.location.search);
+    const place = params.get("visit") as PlaceId | null;
+    if (!place || !PLACE_ORDER.includes(place)) return;
+    const service = params.get("service") as ServiceId | null;
+    setOpen({ place, service: service && SERVICE_ORDER.includes(service) ? service : undefined });
+    setVisited((v) => (v.includes(place) ? v : [...v, place]));
+  }, []);
 
   const chooseTarget = useCallback(
     (id: PlaceId) => {
@@ -259,7 +270,7 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
                     {i + 1}
                   </span>
                   {PLACE_INFO[id].section}
-                  <span className="text-[#8a857a]">· {PLACE_INFO[id].name}</span>
+                  <span className="text-[#a7a296]">· {PLACE_INFO[id].name}</span>
                 </li>
               ))}
             </ul>
@@ -273,7 +284,7 @@ export function CityGame({ posts }: { posts: PostSummary[] }) {
                 type="button"
                 autoFocus
                 disabled={!hud}
-                onClick={() => setStarted(true)}
+                onClick={start}
                 className="flex h-12 items-center rounded-md bg-[#f2b54a] px-5 font-semibold text-[#1a1d24] disabled:opacity-50"
               >
                 {hud ? "Start walking" : failed ? "Couldn't load the game" : "Loading…"}

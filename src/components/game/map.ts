@@ -1,6 +1,15 @@
 // Layout of the Erudit town: a small island with four areas around a
 // central square. Everything is data, so places can move without
 // redrawing any art. World units: 1 tile = 4 units, x = east, z = south.
+import {
+  SECTION_ORDER,
+  SECTIONS,
+  SERVICE_ORDER as SERVICES_IN_ORDER,
+  SERVICES,
+  type SectionId,
+  type ServiceId as SiteServiceId,
+} from "@/content/site";
+
 
 export const TILE = 4;
 export const COLS = 30;
@@ -10,28 +19,23 @@ export const WORLD_D = ROWS * TILE;
 
 export type Ground = "water" | "walk" | "plaza" | "road" | "grass" | "cobble" | "gravel" | "board" | "path";
 
-export type PlaceId = "hq" | "workshop" | "market" | "news" | "phone";
-export type ServiceId = "websites" | "cloud" | "architecture" | "security";
+// Places and services come from the shared site copy, so the game and the
+// website always use the same names and colours.
+export type PlaceId = SectionId;
+export type ServiceId = SiteServiceId;
 
 /** Suggested visiting order; the guide arrow follows it. */
-export const PLACE_ORDER: PlaceId[] = ["hq", "workshop", "market", "news", "phone"];
+export const PLACE_ORDER: PlaceId[] = SECTION_ORDER;
 
-export const PLACE_INFO: Record<PlaceId, { name: string; section: string; color: string }> = {
-  hq: { name: "Erudit HQ", section: "Who we are", color: "#3fc1d9" },
-  workshop: { name: "The Workshop", section: "What makes us different", color: "#f0883c" },
-  market: { name: "The Market", section: "Services", color: "#e2508f" },
-  news: { name: "The Newsstand", section: "Blog", color: "#6cc04a" },
-  phone: { name: "The Phone Box", section: "Contact", color: "#e8453c" },
-};
+export const PLACE_INFO = Object.fromEntries(
+  SECTION_ORDER.map((id) => [id, { name: SECTIONS[id].place, section: SECTIONS[id].title, color: SECTIONS[id].color }]),
+) as Record<PlaceId, { name: string; section: string; color: string }>;
 
-export const SERVICE_ORDER: ServiceId[] = ["websites", "cloud", "architecture", "security"];
+export const SERVICE_ORDER: ServiceId[] = SERVICES_IN_ORDER;
 
-export const SERVICE_INFO: Record<ServiceId, { name: string; short: string; color: string }> = {
-  websites: { name: "Websites", short: "WEBSITES", color: "#e5a11f" },
-  cloud: { name: "Cloud & DXP", short: "CLOUD & DXP", color: "#2a7fd4" },
-  architecture: { name: "Architecture reviews", short: "ARCHITECTURE", color: "#7a52c7" },
-  security: { name: "Performance & security", short: "SECURITY", color: "#c8402f" },
-};
+export const SERVICE_INFO = Object.fromEntries(
+  SERVICES_IN_ORDER.map((id) => [id, { name: SERVICES[id].name, short: SERVICES[id].awning, color: SERVICES[id].color }]),
+) as Record<ServiceId, { name: string; short: string; color: string }>;
 
 export type StructureKind =
   | "office"
@@ -108,6 +112,36 @@ export function groundAt(town: Town, col: number, row: number): Ground | null {
 export function groundSolid(town: Town, x: number, z: number): boolean {
   const g = groundAt(town, Math.floor(x / TILE), Math.floor(z / TILE));
   return g === null || g === "water";
+}
+
+/** Radius of the visitor's body for collisions, in world units. */
+export const WALK_RADIUS = 1;
+
+/**
+ * Returns a function that says whether a circle of radius r at (x, z)
+ * would overlap water, the edge of the world, a structure or a tree trunk.
+ */
+export function makeCollider(town: Town) {
+  const boxes = town.structures.filter((s) => s.kind !== "fountain");
+  const circles = town.structures
+    .filter((s) => s.kind === "fountain")
+    .map((s) => ({ x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2, r: (s.x1 - s.x0) / 2 }))
+    .concat(town.trees.map((t) => ({ x: t.x, z: t.z, r: 0.45 })));
+
+  return (x: number, z: number, r: number) => {
+    if (groundSolid(town, x, z)) return true;
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      if (groundSolid(town, x + Math.cos(a) * r, z + Math.sin(a) * r)) return true;
+    }
+    for (const s of boxes) {
+      const cx = Math.max(s.x0, Math.min(x, s.x1));
+      const cz = Math.max(s.z0, Math.min(z, s.z1));
+      if ((x - cx) ** 2 + (z - cz) ** 2 < r * r) return true;
+    }
+    for (const c of circles) if ((x - c.x) ** 2 + (z - c.z) ** 2 < (r + c.r) ** 2) return true;
+    return false;
+  };
 }
 
 export function areaAt(town: Town, x: number, z: number): string {

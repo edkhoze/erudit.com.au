@@ -1,8 +1,21 @@
 "use client";
 
+// The game's place panels. All words come from the shared site copy in
+// src/content/site.ts, so the website and the game always say the same thing.
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { SERVICE_INFO, SERVICE_ORDER, type PlaceId, type ServiceId } from "./map";
+import {
+  BLOG,
+  COMPANY,
+  CONTACT,
+  DIFFERENT,
+  SECTIONS,
+  SERVICE_ORDER,
+  SERVICES,
+  WHO_WE_ARE,
+  type SectionId,
+  type ServiceId,
+} from "@/content/site";
 
 export interface PostSummary {
   slug: string;
@@ -19,26 +32,9 @@ interface PlaceContent {
 
 const P = ({ children }: { children: ReactNode }) => <p className="leading-relaxed text-[#d8d3c8]">{children}</p>;
 
-const SERVICES: Record<ServiceId, string> = {
-  websites: "Website design, development and testing, for small and medium businesses and large corporates.",
-  cloud:
-    "Solution design and development on the leading cloud platforms (Azure and AWS) and some of the best DXPs and CMSs available (Sitecore and Optimizely).",
-  architecture:
-    "Reviews of existing and target-state architectures, with a focus on quality attributes and non-functional requirements such as performance and security.",
-  security:
-    "Hands-on assessments of how your solution performs and how well it stands up to cybersecurity threats in the age of AI.",
-};
-
-const TAB_LABEL: Record<ServiceId, string> = {
-  websites: "Websites",
-  cloud: "Cloud & DXP",
-  architecture: "Architecture",
-  security: "Security",
-};
-
 function ServiceTabs({ initial }: { initial?: ServiceId }) {
-  const [active, setActive] = useState<ServiceId>(initial ?? "websites");
-  const info = SERVICE_INFO[active];
+  const [active, setActive] = useState<ServiceId>(initial ?? SERVICE_ORDER[0]);
+  const info = SERVICES[active];
   return (
     <div className="flex flex-col gap-4">
       <div role="tablist" aria-label="Services" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -51,12 +47,12 @@ function ServiceTabs({ initial }: { initial?: ServiceId }) {
             onClick={() => setActive(id)}
             className="flex h-11 items-center justify-center rounded-md border-2 px-2 text-sm font-semibold"
             style={{
-              borderColor: SERVICE_INFO[id].color,
-              background: id === active ? SERVICE_INFO[id].color : "transparent",
+              borderColor: SERVICES[id].color,
+              background: id === active ? SERVICES[id].color : "transparent",
               color: id === active ? "#fff" : "#f4efe6",
             }}
           >
-            {TAB_LABEL[id]}
+            {SERVICES[id].tab}
           </button>
         ))}
       </div>
@@ -64,60 +60,48 @@ function ServiceTabs({ initial }: { initial?: ServiceId }) {
         <span className="font-semibold" style={{ color: info.color }}>
           {info.name}
         </span>
-        <P>{SERVICES[active]}</P>
+        <P>{info.text}</P>
       </div>
     </div>
   );
 }
 
-export function placeContent(id: PlaceId, posts: PostSummary[], service?: ServiceId): PlaceContent {
+export function placeContent(id: SectionId, posts: PostSummary[], service?: ServiceId): PlaceContent {
+  const { title: section, place: title } = SECTIONS[id];
   switch (id) {
     case "hq":
       return {
-        section: "Who we are",
-        title: "Erudit HQ",
+        section,
+        title,
         body: (
           <>
-            <P>
-              Erudit is a boutique Australian IT consultancy with a global mindset. Don&apos;t let the word
-              &ldquo;consultancy&rdquo; fool you: we do the work ourselves, and we&apos;re focused on tangible results for
-              our clients, delivered on time and on budget.
-            </P>
-            <P>
-              We specialise in websites for small businesses and large corporates, digital experience platforms
-              (Sitecore and Optimizely), cloud (Azure and AWS), architecture, solution and cybersecurity reviews, and
-              AI-enabled development and testing using custom LLM workflows and AI agents that run in your own
-              environment.
-            </P>
+            {WHO_WE_ARE.map((p) => (
+              <P key={p}>{p}</P>
+            ))}
           </>
         ),
       };
     case "workshop":
       return {
-        section: "What makes us different",
-        title: "The Workshop",
+        section,
+        title,
         body: (
           <ul className="flex list-disc flex-col gap-2 pl-5 text-[#d8d3c8]">
-            <li>Experience with some of the world&apos;s biggest businesses and busiest websites</li>
-            <li>A hands-on, no-nonsense approach to delivery</li>
-            <li>Deep expertise in good old-fashioned computer science, solution design and system architecture</li>
-            <li>AI-enabled delivery that keeps our solutions cost-effective</li>
+            {DIFFERENT.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
           </ul>
         ),
       };
     case "market":
-      return {
-        section: "Services",
-        title: "The Market",
-        body: <ServiceTabs key={service ?? "all"} initial={service} />,
-      };
+      return { section, title, body: <ServiceTabs key={service ?? "all"} initial={service} /> };
     case "news":
       return {
-        section: "Blog",
-        title: "The Newsstand",
+        section,
+        title,
         body: (
           <div className="flex flex-col gap-4">
-            <P>Notes from our work: what we&apos;re building, testing and learning.</P>
+            <P>{BLOG.intro}</P>
             {posts.map((post) => (
               <Link
                 key={post.slug}
@@ -130,26 +114,26 @@ export function placeContent(id: PlaceId, posts: PostSummary[], service?: Servic
               </Link>
             ))}
             <Link href="/blog" className="text-[#6cc04a] hover:underline">
-              All posts →
+              {BLOG.allPosts} →
             </Link>
           </div>
         ),
       };
     case "phone":
       return {
-        section: "Contact",
-        title: "The Phone Box",
+        section,
+        title,
         body: (
           <div className="flex flex-col gap-3">
-            <P>Tell us about your project.</P>
+            <P>{CONTACT.intro}</P>
             <a
-              href="mailto:hello@erudit.com.au"
+              href={`mailto:${COMPANY.email}`}
               className="flex h-12 items-center justify-center rounded-md bg-[#e8453c] font-semibold text-white"
             >
-              Email hello@erudit.com.au
+              {CONTACT.emailLabel}
             </a>
-            <span className="flex h-12 items-center justify-center rounded-md border border-dashed border-[#4a4f5e] text-sm text-[#a7a296]">
-              Send us a message (form coming soon)
+            <span className="flex min-h-12 items-center justify-center rounded-md border border-dashed border-[#4a4f5e] px-3 text-center text-sm text-[#a7a296]">
+              {CONTACT.formNote}
             </span>
           </div>
         ),

@@ -1,0 +1,73 @@
+# The regular website: three design options (2026-12-07)
+
+> **Decision (2026-12-07): option B, Daylight Town.** Built on `redesign/concept`; see
+> "What was built" at the end.
+
+The non-game website (`/`, `/blog`, and the section pages to come) is being redesigned to match the
+game at `/play` and the agreed copy in [../content/01-site-copy.md](../content/01-site-copy.md).
+
+Design canvas with all three, full-page at desktop width:
+**https://claude.ai/artifact/CS1qmYM7Botm8V188Sr97H** (private to Ed until shared).
+
+## What all three share
+
+- The same five sections, in the game's order, with the game's colour for each:
+  1 Who we are (cyan) · 2 What makes us different (orange) · 3 Services (magenta) ·
+  4 Blog (green) · 5 Contact (red).
+- The four services in the Market stall colours: Websites (amber), Cloud & DXP (blue),
+  Architecture reviews (purple), Performance & security (red).
+- A clear way into the game ("Play the tour") and a clear way past it.
+- Email as the contact today; the message form is drawn but marked "coming soon".
+- Real copy only, no invented numbers or client logos.
+- Pages work at phone width (sections stack, nav wraps).
+
+## The options
+
+| | A · Night Map | B · Daylight Town | C · Blueprint |
+|---|---|---|---|
+| Feel | The game's HUD as a website: dark, pixel labels, bright place colours | A friendly town guide: cream paper, chunky outlines, hard shadows, pixel buildings | A conventional, corporate site with the game as an opt-in |
+| Hero | Headline + a drawn map of the town with the five numbered places | Headline + a street of the five buildings, each a link to its section; road divider | Headline + a dark "Prefer to explore?" card with a small map and Play button |
+| Type | Inter, Silkscreen for labels and wordmark | Space Grotesk headings, Inter body, Silkscreen labels | Space Grotesk headings, Inter body; pixel font only on the game card |
+| Game link | Everywhere (header, hero, map) | Header, hero street | Header-free; one card in the hero |
+| Strength | Feels like one product with the game | Most memorable and warm; still easy to read | Safest for large corporate buyers |
+| Risk | Dark sites can feel heavy for long reading | Playful look may read as less "enterprise" | Least distinctive; the game becomes a side note |
+
+**Recommendation: B (Daylight Town).** It carries the game's world (the plaza, the stalls, the
+kiosk, the phone box) into the website, which is what makes Erudit stand out, while staying light
+and readable for corporate buyers. C is the fallback if the audience turns out to be mostly large
+enterprises. A works best if the game becomes the home page.
+
+Each option has an accent colour tweak on the canvas (Tweaks panel).
+
+## After a pick
+
+1. ~~Build the chosen design in the Next.js app~~ **Done** (below).
+2. ~~Share one source for the copy between the website and the game~~ **Done**: `src/content/site.ts`.
+3. Give each section a real URL (`/about`, `/services/...`) so the game and search engines point
+   at the same pages. **Next.**
+4. ~~Restyle `/blog` and `/blog/[slug]` to match~~ **Done.**
+5. Contact form (later, with Zoho and an email-sending service).
+
+## What was built (option B)
+
+| Part | Where |
+|---|---|
+| Shared copy, used by the website and the game | `src/content/site.ts` |
+| Theme: colours, fonts, `retro` boxes, road and boardwalk strips | `src/app/globals.css`, fonts in `src/app/layout.tsx` (Inter, Space Grotesk, Silkscreen via `next/font`) |
+| Header (wraps to two rows below 768px) and footer | `src/components/site/SiteHeader.tsx`, `SiteFooter.tsx` |
+| Street of the five buildings, each linking to its section | `src/components/site/Street.tsx` |
+| Home sections: Who we are, Why us, Services, Blog, Contact | `src/components/site/HomeSections.tsx`, `src/app/page.tsx` |
+| Blog list and post pages | `src/app/blog/` |
+| 404 page | `src/app/not-found.tsx` |
+
+Differences from the canvas mock-up:
+
+- The contact form is not shown: a form that can't send yet would be a dead end. Email plus a
+  "form coming soon" note instead.
+- Section label colours use darker shades of the game colours (`ink` in `site.ts`) so they pass
+  WCAG contrast on the cream backgrounds (unit-tested).
+- "Blog" in the header goes to `/blog`; the other links go to sections of the home page.
+- Removed the old components (Hero, About, Services, LatestPosts, old header/footer, shadcn card
+  and button).
+- The game accepts `/play?visit=<place>` (and `&service=<id>` for the market) to open a place
+  straight after Start. Used by the tests; the website can link to it later.
