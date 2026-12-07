@@ -51,3 +51,20 @@ for (const path of ["/", SECTIONS.hq.path, "/blog/antigravity"]) {
     expect(img.headers()["content-type"]).toBe("image/png");
   });
 }
+
+test("pages use the new street icons, and the old icon is gone", async ({ page, request }) => {
+  await openPage(page, "/");
+  const icon = await page.locator('link[rel="icon"][type="image/svg+xml"]').getAttribute("href");
+  const apple = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
+  expect(icon).toMatch(/^\/icon\.svg/);
+  expect(apple).toMatch(/^\/apple-icon\.png/);
+  expect((await request.get(icon!)).headers()["content-type"]).toContain("image/svg+xml");
+  expect((await request.get(apple!)).headers()["content-type"]).toBe("image/png");
+  expect((await request.get("/icon.png")).status()).toBe(404);
+});
+
+test("the LinkedIn logo files are not on the website", async ({ request }) => {
+  for (const f of ["erudit-logo-300.png", "linkedin-cover.png", "erudit-logo.svg"]) {
+    expect((await request.get(`/brand/${f}`)).status(), f).toBe(404);
+  }
+});

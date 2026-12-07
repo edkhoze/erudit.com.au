@@ -12,6 +12,7 @@ npm run dev        # http://localhost:3000, the game is at /play
 npm test           # unit tests
 npm run test:e2e   # end-to-end tests on 7 screen sizes (see docs/testing.md)
 npm run lint
+npm run brand      # re-export the logo, LinkedIn images and site icons (docs/design/03-brand.md)
 npm run build
 ```
 
@@ -24,6 +25,8 @@ npm run build
 | `src/components/site/` | Website header, footer, street and home sections (design option B) |
 | `src/components/game/` | The game: town data (`map.ts`), engine (`engine.ts`, three.js), character, textures drawn in code, minimap, panels (`content.tsx`), UI (`CityGame.tsx`) |
 | `src/lib/` | Blog posts, dates, SEO (sitemap, social image), contact form sending, security headers and the www redirect (`http-config.ts`) |
+| `scripts/brand/` | The logo, drawn in code, and the script that exports it (site icons, and `brand/`) |
+| `brand/` | Logo and LinkedIn images for uploading elsewhere; not served by the website |
 | `content/blog/` | Blog posts in Markdown with front matter (`title`, `date`, `excerpt`, `tags`) |
 | `tests/` | Vitest unit tests |
 | `e2e/` | Playwright end-to-end, accessibility and visual tests |
@@ -36,5 +39,6 @@ npm run build
 - [docs/design/01-game-concept.md](docs/design/01-game-concept.md): the game, prototype history
 - [docs/design/02-website-options.md](docs/design/02-website-options.md): three options for the regular site
 - [docs/content/01-site-copy.md](docs/content/01-site-copy.md): the agreed copy
+- [docs/design/03-brand.md](docs/design/03-brand.md): the logo and brand files (LinkedIn)
 - [docs/testing.md](docs/testing.md): tests and CI
 - [docs/launch-checklist.md](docs/launch-checklist.md): what's done and what's left before going live
