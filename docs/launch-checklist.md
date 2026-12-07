@@ -1,5 +1,7 @@
 # Launch checklist (redesign → main)
 
+> **Launched 2026-12-07** (pull request #3), version 1.0.0. Logo and icons followed in pull request #4.
+
 Merging `redesign/concept` into `main` deploys the new site to https://erudit.com.au.
 
 ## Done in the code (2026-12-07)
@@ -30,17 +32,20 @@ Merging `redesign/concept` into `main` deploys the new site to https://erudit.co
 - [ ] **Manual end-to-end test** on the preview, including one real message from the website and
       one from the game.
 - [x] **GitHub branch protection** on `main`: require the CI check to pass before merging.
-- [ ] **Merge** pull request #3 (`redesign/concept` → `main`).
+- [x] **Merge** pull request #3 (`redesign/concept` → `main`).
 
 ## After going live
 
 - [ ] LinkedIn company page: logo `brand/erudit-logo-300.png`, cover
       `brand/linkedin-cover@2x.png` (see `docs/design/03-brand.md`).
-- [ ] Check https://erudit.com.au, https://www.erudit.com.au (should redirect) and a few pages.
+- [x] Check https://erudit.com.au, https://www.erudit.com.au (should redirect) and a few pages.
 - [ ] Share a link (LinkedIn, Slack) to see the preview image.
 - [ ] Google Search Console: add erudit.com.au and submit `https://erudit.com.au/sitemap.xml`.
 - [ ] If anything is badly wrong: Vercel › Deployments › previous production deployment ›
       **Instant Rollback**.
+
+- [ ] Tag the launch: `v1.0.0` on `main` once pull request #4 is merged; delete the
+      `redesign/concept` branch.
 
 ## Later (not blocking)
 
