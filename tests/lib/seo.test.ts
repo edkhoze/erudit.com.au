@@ -3,7 +3,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { SECTION_DESCRIPTIONS, SECTION_ORDER, SECTIONS, SERVICE_ORDER, SERVICES } from "@/content/site";
 import { getSortedPostsData } from "@/lib/posts";
-import { SITE_URL, sectionMetadata } from "@/lib/seo";
+import { OG_IMAGE, SITE_URL, sectionMetadata } from "@/lib/seo";
 
 describe("section pages", () => {
   it("each have their own unique path", () => {
@@ -27,6 +27,13 @@ describe("section pages", () => {
       expect(m.description!.length, `${id} description is too long for search results`).toBeLessThanOrEqual(240);
       expect(m.alternates?.canonical).toBe(SECTIONS[id].path);
     }
+  });
+
+  it("keep the social preview image (setting openGraph would otherwise drop it)", () => {
+    for (const id of SECTION_ORDER) {
+      expect((sectionMetadata(id).openGraph as { images: unknown[] }).images, id).toEqual([OG_IMAGE]);
+    }
+    expect(OG_IMAGE).toMatchObject({ url: "/opengraph-image", width: 1200, height: 630 });
   });
 });
 

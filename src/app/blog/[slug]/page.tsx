@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import { BLOG, SECTIONS } from "@/content/site";
 import { formatDate } from "@/lib/dates";
 import { getPostData, getSortedPostsData } from "@/lib/posts";
+import { OG_IMAGE } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getSortedPostsData().map((post) => ({ slug: post.slug }));
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${post.title} | Erudit`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.date, url: `/blog/${post.slug}` },
+    openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.date, url: `/blog/${post.slug}`, images: [OG_IMAGE] },
   };
 }
 

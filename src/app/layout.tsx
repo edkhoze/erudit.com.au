@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: META.title,
   description: META.description,
   openGraph: { title: META.title, description: META.description, url: "/", siteName: "Erudit", locale: "en_AU", type: "website" },
+  twitter: { card: "summary_large_image", title: META.title, description: META.description },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -23,6 +23,7 @@ npm run build
 | `src/app/` | Pages: home, `/about`, `/why-us`, `/services`, `/blog`, `/blog/[slug]`, `/contact`, `/play` (the game), 404, `sitemap.xml`, `robots.txt` |
 | `src/components/site/` | Website header, footer, street and home sections (design option B) |
 | `src/components/game/` | The game: town data (`map.ts`), engine (`engine.ts`, three.js), character, textures drawn in code, minimap, panels (`content.tsx`), UI (`CityGame.tsx`) |
+| `src/lib/` | Blog posts, dates, SEO (sitemap, social image), contact form sending, security headers and the www redirect (`http-config.ts`) |
 | `content/blog/` | Blog posts in Markdown with front matter (`title`, `date`, `excerpt`, `tags`) |
 | `tests/` | Vitest unit tests |
 | `e2e/` | Playwright end-to-end, accessibility and visual tests |
@@ -36,3 +37,4 @@ npm run build
 - [docs/design/02-website-options.md](docs/design/02-website-options.md): three options for the regular site
 - [docs/content/01-site-copy.md](docs/content/01-site-copy.md): the agreed copy
 - [docs/testing.md](docs/testing.md): tests and CI
+- [docs/launch-checklist.md](docs/launch-checklist.md): what's done and what's left before going live
